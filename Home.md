@@ -5,12 +5,13 @@ Setup a Mac with an Apple silicon CPU. This was tested on M1 MacBook Pro.
 
 Possible Guide: [How to Set up an Apple Mac for Software Development](https://www.stuartellis.name/articles/mac-setup/)
 
-* Startup, connect to WiFi (or some way to internet)
+* Startup, connect to WiFi (or some way to internet)]
 * Create Device User & Login (username, password to unlock); Create or Login Apple ID.
   * Apple ID required for recovery & some installs.
 * Enable File Vault; Also, Time Machine Backups settings as desired.
 * Optional from above Possible Guide: Securing the Safarie Browser, Security & Privacy, Spotlight.
 * Install [Xcode on Mac App Store](https://apps.apple.com/us/app/xcode/id497799835?mt=12)
+* [Install 1password app](https://1password.com/downloads/mac/)
 * [Install Homebrew](https://brew.sh); Update homebrew, xcode CLI, path: Open terminal and give commands: 
 
 ```Shell
@@ -27,10 +28,12 @@ autoload bashcompinit && bashcompinit
 Decide which of the following needed, and install as desired:
 
 * [iTerm2](https://formulae.brew.sh/cask/iterm2)
-* Git (upated compared to one automatically in MacOS and Xcode).
+* [clipy](https://formulae.brew.sh/cask/clipy)
+* [1password](https://developer.1password.com/docs/cli/get-started/#install)
 * [Visual Studio Code](https://formulae.brew.sh/cask/visual-studio-code) 
   * Or instead - [VSCodium](https://vscodium.com) replace with `brew install --cask vscodium`
 * [NeoVim](https://formulae.brew.sh/formula/neovim)
+* Git (Needed before Ruby updates; updated compared to one automatically in MacOS and Xcode)
 * Ruby Development updates and tools (used by MacOS a lot). 
 * Google Chrome Browser (or look up alternatives: Chromium, Firefox, or private browsers).
 * [Rectangle](https://formulae.brew.sh/cask/rectangle) 
@@ -42,8 +45,11 @@ Decide which of the following needed, and install as desired:
 
 ```Shell
 brew install --cask iterm2
-brew install git
+brew install --cask clipy
+brew install --cask 1password/tap/1password-cli
+brew install --cask visual-studio-code
 brew install neovim
+brew install git
 brew install autoconf automake gdbm gmp libksba libtool libyaml openssl pkg-config readline
 brew install --cask google-chrome
 brew install --cask rectangle
@@ -52,7 +58,7 @@ brew install pyenv
 brew install node<@LTS>
 ```
 
-Pay attention for `===> Caveats` and consider if addtional steps are needed. For Example
+Pay attention for `===> Caveats` and consider if additional steps are needed. For Example
 
 """
 A CA file has been bootstrapped using certificates from the system
@@ -66,15 +72,15 @@ Or flags for compilers:
 
 ```Shell
 export LDFLAGS="-L/opt/homebrew/opt/readline/lib"
-export CPPFLAGS="-I/opt/homebrew/opt/readline/include"
 export LDFLAGS="-L/opt/homebrew/opt/readline/lib"
-export CPPFLAGS="-I/opt/homebrew/opt/readline/include"
 export LDFLAGS="-L/opt/homebrew/opt/node@16/lib"
 export CPPFLAGS="-I/opt/homebrew/opt/node@16/include"
+export CPPFLAGS="-I/opt/homebrew/opt/readline/include"
+export CPPFLAGS="-I/opt/homebrew/opt/readline/include"
 export PKG_CONFIG_PATH="/opt/homebrew/opt/readline/lib/pkgconfig"
 ```
 
-This likely will include adding things to Path such as the following: 
+This likely will include adding things to `Path` such as the following: 
 
 ```Shell
 /opt/homebrew/opt/libtool/libexec/gnubin
